@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DepositLink
+
+Shareable deposit links that accept crypto from any chain. Powered by MoonPay.
+
+## What it does
+
+DepositLink lets you create multi-chain deposit addresses with a single click. Anyone can send crypto from Solana, Ethereum, Base, Polygon, Bitcoin, or Tron — it automatically converts to your preferred token (USDC/USDT) and settles to your destination wallet.
+
+## Features
+
+- **Create Deposit Links** — Pick your name, destination wallet, token, and chain. Get deposit addresses for every supported chain instantly.
+- **QR Codes** — Each deposit address has a toggleable QR code for easy mobile scanning.
+- **Copy to Clipboard** — One-click copy for every address.
+- **Transaction Monitoring** — View incoming transactions per deposit with status, amount, and source chain.
+- **Persistent Storage** — Created deposits are saved locally and listed in "My Deposits".
+
+## Prerequisites
+
+- Node.js 18+
+- [MoonPay CLI](https://www.npmjs.com/package/@moonpay/cli) installed and authenticated (`moonpay` command available)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/deposits` | Create a new deposit link |
+| GET | `/api/deposits` | List all created deposits |
+| GET | `/api/deposits/[id]` | Retrieve deposit details |
+| GET | `/api/deposits/[id]/transactions` | List transactions for a deposit |
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui
+- qrcode.react
+- MoonPay CLI
